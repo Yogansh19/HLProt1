@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honest Labs · AI Solutions for Business Growth</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ----------  1. RESET & TOKENS  ---------- */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg-primary:#0a0b14;
+      --bg-secondary:#1a1d2e;
+      --bg-tertiary:#252947;
+      --accent-blue:#00d4ff;
+      --accent-purple:#8b5cf6;
+      --accent-green:#10b981;
+      --text-primary:#ffffff;
+      --text-secondary:#a8b3cf;
+      --text-muted:#6b7280;
+      --gradient-ai:linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      --gradient-profit:linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+      --radius:20px;
+      --shadow:0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    body{font-family:"Inter",sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none}
+
+    a{color:inherit;text-decoration:none}
+    section{padding:8rem 5vw;position:relative;overflow:hidden}
+    h1,h2,h3{font-weight:700;letter-spacing:-0.02em}
+    .mono{font-family:"JetBrains Mono",monospace}
+
+    /* ----------  2. CUSTOM CURSOR  ---------- */
+    .cursor{position:fixed;width:10px;height:10px;background:var(--accent-blue);border-radius:50%;pointer-events:none;z-index:9999;transition:all 0.1s ease;mix-blend-mode:difference;}
+    .cursor-follower{position:fixed;width:30px;height:30px;border:2px solid rgba(0,212,255,0.3);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;}
+    .cursor.hover{transform:scale(2);background:var(--accent-purple);}
+    .cursor-follower.hover{transform:scale(1.5);border-color:rgba(139,92,246,0.6);}
+
+    /* ----------  3. NAVIGATION  ---------- */
+    nav{position:fixed;inset:0 0 auto 0;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(10,11,20,0.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(168,179,207,0.1);z-index:999;transition:all 0.3s ease}
+    .logo{font-size:1.5rem;font-weight:700;background:var(--gradient-ai);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .nav-links{display:flex;gap:2.5rem;font-size:0.95rem;font-weight:500}
+    .nav-links a{color:var(--text-secondary);transition:all .3s;position:relative}
+    .nav-links a:hover{color:var(--accent-blue)}
+    .nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--gradient-ai);transition:width .3s}
+    .nav-links a:hover::after{width:100%}
+
+    /* ----------  4. HERO SECTION WITH ANIMATED LOGO  ---------- */
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;background:radial-gradient(circle at 50% 50%, rgba(139,92,246,0.1), transparent 70%), var(--bg-primary)}
+
+    /* Animated Background Particles */
+    .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .particle{position:absolute;background:var(--accent-blue);border-radius:50%;opacity:0.1;animation:float 8s ease-in-out infinite}
+    .particle:nth-child(1){width:4px;height:4px;top:20%;left:10%;animation-delay:0s}
+    .particle:nth-child(2){width:6px;height:6px;top:60%;left:80%;animation-delay:-2s}
+    .particle:nth-child(3){width:3px;height:3px;top:80%;left:20%;animation-delay:-4s}
+    .particle:nth-child(4){width:5px;height:5px;top:30%;left:90%;animation-delay:-1s}
+    .particle:nth-child(5){width:4px;height:4px;top:70%;left:60%;animation-delay:-3s}
+    .particle:nth-child(6){width:7px;height:7px;top:40%;left:30%;animation-delay:-5s}
+
+    /* Large Animated Logo */
+    .hero-logo{margin-bottom:3rem;position:relative}
+    .logo-container{position:relative;display:inline-block}
+    .logo-main{font-size:clamp(4rem,12vw,8rem);font-weight:800;background:var(--gradient-ai);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:2}
+    .logo-glow{position:absolute;inset:0;font-size:clamp(4rem,12vw,8rem);font-weight:800;color:transparent;text-shadow:0 0 40px rgba(0,212,255,0.3);z-index:1;animation:pulse-glow 3s ease-in-out infinite}
+
+    /* Animated Geometric Shapes around Logo */
+    .shape{position:absolute;pointer-events:none}
+    .shape-1{width:60px;height:60px;border:2px solid var(--accent-blue);border-radius:50%;top:-20px;right:-40px;animation:rotate 20s linear infinite}
+    .shape-2{width:40px;height:40px;background:rgba(139,92,246,0.2);border-radius:4px;bottom:-30px;left:-30px;animation:float 6s ease-in-out infinite;animation-delay:-1s}
+    .shape-3{width:30px;height:30px;border:2px solid var(--accent-purple);border-radius:50%;top:50%;right:-60px;animation:rotate 15s linear infinite reverse}
+
+    .hero__tagline{font-size:1.2rem;color:var(--accent-blue);margin-bottom:1rem;font-weight:500;text-transform:uppercase;letter-spacing:0.2em}
+    .hero__title{font-size:clamp(2.5rem,6vw,4rem);margin-bottom:1.5rem;line-height:1.2;max-width:60ch}
+    .hero__subtitle{font-size:clamp(1.1rem,2.2vw,1.4rem);color:var(--text-secondary);margin-bottom:3rem;max-width:50ch;line-height:1.7}
+    .cta-group{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+    .cta{display:inline-flex;align-items:center;gap:0.5rem;padding:1rem 2rem;border-radius:50px;font-weight:600;transition:all .3s;position:relative;overflow:hidden}
+    .cta-primary{background:var(--gradient-ai);color:var(--bg-primary)}
+    .cta-secondary{border:2px solid var(--accent-blue);color:var(--accent-blue);background:transparent}
+    .cta:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+    /* Scroll Indicator */
+    .scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--text-secondary);font-size:0.9rem;animation:bounce 2s ease-in-out infinite}
+    .scroll-arrow{display:block;margin-top:0.5rem;font-size:1.2rem}
+
+    /* ----------  5. ENHANCED SECTIONS (keeping existing styles)  ---------- */
+    .features{background:var(--bg-secondary);position:relative}
+    .section-header{text-align:center;margin-bottom:4rem}
+    .section-title{font-size:clamp(2.5rem,5vw,3.5rem);margin-bottom:1rem;background:var(--gradient-ai);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .section-subtitle{font-size:1.2rem;color:var(--text-secondary);max-width:60ch;margin:0 auto}
+
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin-top:3rem}
+    .feature-card{background:var(--bg-tertiary);border-radius:var(--radius);padding:2.5rem;position:relative;overflow:hidden;border:1px solid rgba(168,179,207,0.1);transition:all .4s ease;cursor:pointer}
+    .feature-card:hover{transform:translateY(-10px);border-color:var(--accent-blue);box-shadow:var(--shadow)}
+    .feature-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:var(--gradient-ai);opacity:0;transition:opacity .3s}
+    .feature-card:hover::before{opacity:0.05}
+    .feature-icon{width:60px;height:60px;background:var(--gradient-ai);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.5rem;position:relative;z-index:2}
+    .feature-title{font-size:1.4rem;margin-bottom:1rem;position:relative;z-index:2}
+    .feature-description{color:var(--text-secondary);position:relative;z-index:2;line-height:1.7}
+
+    /* ----------  6. STATS SECTION  ---------- */
+    .stats{background:var(--bg-primary);text-align:center}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:3rem;margin-top:3rem}
+    .stat-card{padding:2rem;border-radius:var(--radius);background:var(--bg-tertiary);border:1px solid rgba(168,179,207,0.1);transition:all .3s;cursor:pointer}
+    .stat-card:hover{transform:scale(1.05);border-color:var(--accent-blue)}
+    .stat-number{font-size:3rem;font-weight:700;background:var(--gradient-profit);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:0.5rem}
+    .stat-label{color:var(--text-secondary);font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em}
+
+    /* ----------  7. FOOTER  ---------- */
+    footer{background:var(--bg-primary);padding:4rem 5vw;border-top:1px solid rgba(168,179,207,0.1)}
+    .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem;margin-bottom:2rem}
+    .footer-section h4{margin-bottom:1rem;color:var(--accent-blue)}
+    .footer-section a{color:var(--text-secondary);display:block;margin-bottom:0.5rem;transition:color .3s;cursor:pointer}
+    .footer-section a:hover{color:var(--accent-blue)}
+    .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(168,179,207,0.1);color:var(--text-muted)}
+
+    /* ----------  8. ANIMATIONS  ---------- */
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(180deg)}}
+    @keyframes pulse-glow{0%,100%{text-shadow:0 0 40px rgba(0,212,255,0.3)}50%{text-shadow:0 0 60px rgba(0,212,255,0.6), 0 0 80px rgba(139,92,246,0.3)}}
+    @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+    @keyframes fadeInUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes slideInLeft{from{transform:translateX(-100px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+    /* ----------  9. RESPONSIVE  ---------- */
+    @media (max-width: 768px) {
+      section{padding:4rem 8vw}
+      .nav-links{display:none}
+      .cta-group{flex-direction:column;align-items:center}
+      .features-grid{grid-template-columns:1fr}
+      .hero{text-align:center}
+      .shape{display:none}
+      body{cursor:auto}
+      .cursor,.cursor-follower{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- --- NAVIGATION --- -->
+  <nav id="navbar">
+    <div class="logo">Honest Labs</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- --- HERO SECTION WITH ANIMATED LOGO --- -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <div class="hero-logo">
+      <div class="logo-container">
+        <div class="logo-glow">Honest Labs</div>
+        <div class="logo-main">Honest Labs</div>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+    </div>
+
+    <div class="hero__tagline">AI-Powered Business Solutions</div>
+    <h1 class="hero__title">Maximize Profitability with Intelligent AI</h1>
+    <p class="hero__subtitle">Transform your business operations with cutting-edge artificial intelligence solutions designed to boost efficiency, reduce costs, and drive exponential growth.</p>
+    
+    <div class="cta-group">
+      <a href="#solutions" class="cta cta-primary">
+        <span>Discover Solutions</span>
+        <span>→</span>
+      </a>
+      <a href="#contact" class="cta cta-secondary">Schedule Demo</a>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- --- FEATURES SECTION --- -->
+  <section id="solutions" class="features">
+    <div class="section-header">
+      <h2 class="section-title">AI Solutions That Drive Results</h2>
+      <p class="section-subtitle">Our comprehensive suite of AI tools transforms every aspect of your business operations</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3 class="feature-title">Predictive Analytics</h3>
+        <p class="feature-description">Harness machine learning algorithms to forecast market trends, customer behavior, and business outcomes with 95% accuracy.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Process Automation</h3>
+        <p class="feature-description">Automate repetitive tasks and workflows, reducing operational costs by up to 60% while improving accuracy and speed.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Business Intelligence</h3>
+        <p class="feature-description">Transform raw data into actionable insights with AI-powered analytics dashboards and real-time reporting.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3 class="feature-title">Customer Optimization</h3>
+        <p class="feature-description">Enhance customer experience through personalized recommendations, sentiment analysis, and intelligent chatbots.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3 class="feature-title">Revenue Intelligence</h3>
+        <p class="feature-description">Identify new revenue streams, optimize pricing strategies, and maximize profit margins through AI-driven insights.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Risk Management</h3>
+        <p class="feature-description">Proactively identify and mitigate business risks with advanced AI monitoring and predictive threat detection.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- --- STATS SECTION --- -->
+  <section class="stats">
+    <div class="section-header">
+      <h2 class="section-title">Proven Impact</h2>
+      <p class="section-subtitle">Real results from businesses that chose Honest Labs</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-number counter" data-target="247">0</span>
+        <div class="stat-label">% Average ROI Increase</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number counter" data-target="89">0</span>
+        <div class="stat-label">% Cost Reduction</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number counter" data-target="500">0</span>
+        <div class="stat-label">+ Businesses Transformed</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number counter" data-target="24">0</span>
+        <div class="stat-label">Months Average Payback</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- FOOTER --- -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Honest Labs</h4>
+        <p style="color:var(--text-secondary)">Empowering businesses with intelligent AI solutions for sustainable growth and profitability.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Solutions</h4>
+        <a href="#">Predictive Analytics</a>
+        <a href="#">Process Automation</a>
+        <a href="#">Business Intelligence</a>
+        <a href="#">Customer Optimization</a>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Case Studies</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <a href="#">Documentation</a>
+        <a href="#">Blog</a>
+        <a href="#">Whitepapers</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Honest Labs. All rights reserved. | Privacy Policy | Terms of Service</p>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ----------  CUSTOM CURSOR ANIMATION  ---------- */
+    const cursor = document.querySelector('.cursor');
+    const cursorFollower = document.querySelector('.cursor-follower');
+    let mouseX = 0, mouseY = 0;
+    let followerX = 0, followerY = 0;
+
+    // Smooth cursor following with delay
+    function animateCursor() {
+      const delay = 0.15;
+      followerX += (mouseX - followerX) * delay;
+      followerY += (mouseY - followerY) * delay;
+      
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+      cursorFollower.style.left = followerX + 'px';
+      cursorFollower.style.top = followerY + 'px';
+      
+      requestAnimationFrame(animateCursor);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    animateCursor();
+
+    // Cursor hover effects
+    const hoverElements = document.querySelectorAll('a, button, .feature-card, .stat-card');
+    hoverElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('hover');
+        cursorFollower.classList.add('hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hover');
+        cursorFollower.classList.remove('hover');
+      });
+    });
+
+    /* ----------  HERO LOGO ANIMATION  ---------- */
+    const logoTL = gsap.timeline({defaults:{ease:"power3.out"}});
+    logoTL
+      .from("#navbar", {y:-100, opacity:0, duration:0.8})
+      .from(".hero-logo", {scale:0.5, opacity:0, duration:1.2, ease:"back.out(1.7)"}, "-=0.4")
+      .from(".hero__tagline", {y:50, opacity:0, duration:0.6}, "-=0.6")
+      .from(".hero__title", {y:40, opacity:0, duration:0.8}, "-=0.4")
+      .from(".hero__subtitle", {y:30, opacity:0, duration:0.6}, "-=0.4")
+      .from(".cta-group", {y:20, opacity:0, duration:0.6}, "-=0.3")
+      .from(".scroll-indicator", {y:20, opacity:0, duration:0.5}, "-=0.3")
+      .from(".particle", {scale:0, opacity:0, stagger:0.1, duration:0.8}, "-=1");
+
+    /* ----------  PARALLAX SCROLL EFFECTS  ---------- */
+    gsap.to(".particle", {
+      yPercent: -100,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1
+      }
+    });
+
+    gsap.to(".hero-logo", {
+      yPercent: -30,
+      opacity: 0.5,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "center top",
+        end: "bottom top",
+        scrub: 1
+      }
+    });
+
+    /* ----------  SECTION ANIMATIONS  ---------- */
+    gsap.utils.toArray(".feature-card").forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%"
+        },
+        y: 80,
+        opacity: 0,
+        duration: 0.8,
+        delay: i * 0.1,
+        ease: "power3.out"
+      });
+    });
+
+    gsap.utils.toArray(".stat-card").forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%"
+        },
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.6,
+        delay: i * 0.1,
+        ease: "back.out(1.7)"
+      });
+    });
+
+    /* ----------  COUNTER ANIMATION  ---------- */
+    const counters = gsap.utils.toArray(".counter");
+    counters.forEach(counter => {
+      ScrollTrigger.create({
+        trigger: counter,
+        start: "top 80%",
+        once: true,
+        onEnter: () => {
+          const target = +counter.dataset.target;
+          gsap.fromTo(counter, 
+            {textContent: 0}, 
+            {
+              textContent: target,
+              duration: 2,
+              roundProps: "textContent",
+              ease: "power2.out"
+            }
+          );
+        }
+      });
+    });
+
+    /* ----------  ENHANCED HOVER EFFECTS  ---------- */
+    gsap.utils.toArray(".feature-card").forEach(card => {
+      const icon = card.querySelector(".feature-icon");
+      
+      card.addEventListener("mouseenter", () => {
+        gsap.to(icon, {scale: 1.1, rotation: 5, duration: 0.3, ease: "power2.out"});
+        gsap.to(card, {y: -5, duration: 0.3});
+      });
+      
+      card.addEventListener("mouseleave", () => {
+        gsap.to(icon, {scale: 1, rotation: 0, duration: 0.3, ease: "power2.out"});
+        gsap.to(card, {y: 0, duration: 0.3});
+      });
+    });
+
+    /* ----------  SECTION REVEAL ANIMATIONS  ---------- */
+    gsap.utils.toArray(".section-title").forEach(title => {
+      gsap.from(title, {
+        scrollTrigger: {
+          trigger: title,
+          start: "top 85%"
+        },
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out"
+      });
+    });
+
+    gsap.utils.toArray(".section-subtitle").forEach(subtitle => {
+      gsap.from(subtitle, {
+        scrollTrigger: {
+          trigger: subtitle,
+          start: "top 85%"
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.2,
+        ease: "power3.out"
+      });
+    });
+
+    /* ----------  SMOOTH SCROLLING  ---------- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          gsap.to(window, {duration: 1, scrollTo: target, ease: "power2.inOut"});
+        }
+      });
+    });
+
+    /* ----------  NAVBAR SCROLL EFFECT  ---------- */
+    ScrollTrigger.create({
+      trigger: ".hero",
+      start: "bottom top",
+      onEnter: () => gsap.to("#navbar", {backgroundColor: "rgba(10,11,20,0.95)", duration: 0.3}),
+      onLeaveBack: () => gsap.to("#navbar", {backgroundColor: "rgba(10,11,20,0.8)", duration: 0.3})
+    });
+  </script>
+</body>
+</html>
